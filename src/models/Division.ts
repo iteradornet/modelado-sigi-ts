@@ -1,20 +1,7 @@
 import { DataType, Model, InferAttributes, InferCreationAttributes, CreationOptional, DataTypes } from "sequelize";
 import sequelize from "../config/database/conexion.js";
 
-interface DivisionAttributes extends InferAttributes<Division> {
-  id: number;
-  idDocente: number;
-  idCurso: number;
-  idAdministrativo: number;
-}
-interface DivisionCreationAttributes extends InferCreationAttributes<Division> {
-  id: CreationOptional<number>;
-  idDocente: number;
-  idCurso: number;
-  idAdministrativo: number;
-}
-
-class Division extends Model<DivisionAttributes, DivisionCreationAttributes> {
+class Division extends Model<InferAttributes<Division>, InferCreationAttributes<Division>> {
   declare id: CreationOptional<number>;
   declare idDocente: number;
   declare idCurso: number;
@@ -60,8 +47,6 @@ Division.init(
     sequelize,
     tableName: "division",
     timestamps: true,
-    createdAt: "fecha_creacion",
-    updatedAt: "fecha_actualizacion"
   }
 )
 

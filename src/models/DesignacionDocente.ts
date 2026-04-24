@@ -2,37 +2,7 @@ import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOpt
 import sequelize from "../config/database/conexion.js";
 
 
-interface DesignacionesDocenteAttributes extends InferAttributes<DesignacionesDocente> {
-  id: number;
-  idDocente: number;
-  idDivisionXUnidadCurricular: number;
-  idCicloLectivo: number;
-  turno: string;
-  aula: string | null;
-  horario: string;
-  nroMAB: string;
-  fechaAltaMAB: string;
-  idAdministrativo: number;
-  fechaVtoMAB: string;
-  activo: boolean;
-}
-
-interface DesignacionesDocenteCreationAttributes extends InferCreationAttributes<DesignacionesDocente> {
-  id: CreationOptional<number>;
-  idDocente: number;
-  idDivisionXUnidadCurricular: number;
-  idCicloLectivo: number;
-  turno: string;
-  aula: string | null;
-  horario: string;
-  nroMAB: string;
-  fechaAltaMAB: string;
-  idAdministrativo: number;
-  fechaVtoMAB: string;
-  activo: CreationOptional<boolean>;
-}
-
-class DesignacionesDocente extends Model<DesignacionesDocenteAttributes, DesignacionesDocenteCreationAttributes> {
+class DesignacionesDocente extends Model<InferAttributes<DesignacionesDocente>, InferCreationAttributes<DesignacionesDocente>> {
   declare id: CreationOptional<number>;
   declare idDocente: number;
   declare idDivisionXUnidadCurricular: number;
@@ -123,8 +93,6 @@ DesignacionesDocente.init(
     sequelize,
     tableName: "designaciones_docentes",
     timestamps: true,
-    createdAt: "fecha_creacion",
-    updatedAt: "fecha_actualizacion"
   }
 )
 

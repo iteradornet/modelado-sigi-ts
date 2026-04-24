@@ -2,27 +2,7 @@ import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOpt
 import sequelize from "../config/database/conexion.js";
 import bcrypt from "bcrypt";
 
-interface UsuarioAttributes extends InferAttributes<Usuario> {
-  id: number;
-  nombre: string;
-  apellido: string;
-  email: string;
-  contrasenia: string;
-  activo: boolean;
-  idAdministrativo: number;
-}
-
-interface UsuarioCreationAttributes extends InferCreationAttributes<Usuario> {
-  id: CreationOptional<number>;
-  nombre: string;
-  apellido: string;
-  email: string;
-  contrasenia: string;
-  activo: CreationOptional<boolean>;
-  idAdministrativo: number;
-}
-
-class Usuario extends Model<UsuarioAttributes, UsuarioCreationAttributes> {
+class Usuario extends Model<InferAttributes<Usuario>, InferCreationAttributes<Usuario>> {
   declare id: CreationOptional<number>;
   declare nombre: string;
   declare apellido: string;
@@ -85,8 +65,6 @@ Usuario.init(
     sequelize,
     tableName: "usuarios",
     timestamps: true,
-    createdAt: "fecha_creacion",
-    updatedAt: "fecha_actualizacion",
     paranoid: false,
     indexes: [{ unique: true, fields: ["email"] }],
     hooks: {

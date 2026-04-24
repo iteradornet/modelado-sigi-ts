@@ -2,31 +2,7 @@ import { Model, InferAttributes, InferCreationAttributes, CreationOptional, Data
 import sequelize from "../config/database/conexion.js";
 
 
-interface EstudianteAttributes extends InferAttributes<Estudiante> {
-  id: number;
-  dni: number;
-  nombre: string;
-  apellido: string;
-  email: string;
-  trabaja: boolean | null;
-  activo: boolean;
-  idUsuario: number;
-  idAdministrativo: number;
-}
-
-interface EstudianteCreationAttributes extends InferCreationAttributes<Estudiante> {
-  id: CreationOptional<number>;
-  dni: number;
-  nombre: string;
-  apellido: string;
-  email: string;
-  trabaja: boolean | null;
-  activo: CreationOptional<boolean>;
-  idUsuario: number;
-  idAdministrativo: number;
-}
-
-class Estudiante extends Model<EstudianteAttributes, EstudianteCreationAttributes> {
+class Estudiante extends Model<InferAttributes<Estudiante>, InferCreationAttributes<Estudiante>> {
   declare id: CreationOptional<number>;
   declare dni: number;
   declare nombre: string;
@@ -109,8 +85,6 @@ Estudiante.init(
     sequelize,
     tableName: "estudiantes",
     timestamps: true,
-    createdAt: "fecha_creacion",
-    updatedAt: "fecha_actualizacion"
   }
 )
 

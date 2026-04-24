@@ -2,21 +2,7 @@
 import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
 import sequelize from "../config/database/conexion.js";
 
-interface DivisionXUnidadCurricularAttributes extends InferAttributes<DivisionXUnidadCurricular> {
-  id: number;
-  idDivision: number;
-  idUnidadCurricular: number;
-  idAdministrativo: number;
-}
-
-interface DivisionXUnidadCurricularCreationAttributes extends InferCreationAttributes<DivisionXUnidadCurricular> {
-  id: CreationOptional<number>;
-  idDivision: number;
-  idUnidadCurricular: number;
-  idAdministrativo: number;
-}
-
-class DivisionXUnidadCurricular extends Model<DivisionXUnidadCurricularAttributes, DivisionXUnidadCurricularCreationAttributes> {
+class DivisionXUnidadCurricular extends Model<InferAttributes<DivisionXUnidadCurricular>, InferCreationAttributes<DivisionXUnidadCurricular>> {
   declare id: CreationOptional<number>;
   declare idDivision: number;
   declare idUnidadCurricular: number;
@@ -53,8 +39,6 @@ DivisionXUnidadCurricular.init(
     sequelize,
     tableName: "divisiones_x_unidad_curricular",
     timestamps: true,
-    createdAt: "fecha_creacion",
-    updatedAt: "fecha_actualizacion",
   }
 );
 

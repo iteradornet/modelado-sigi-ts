@@ -6,44 +6,13 @@ import sequelize from "../config/database/conexion.js";
 
 
 
-interface NotificacionAttributes extends InferAttributes<Notificacion> {
-  id: number;
-  idEstudiante: number;
-  titulo: string;
-  mensaje: string;
-  tipo: string;
-  entidadRelacionada: string | null;
-  entidadId: number | null;
-  leida: boolean;
-  fechaCreacion: Date;
-  idDocente: number | null;
-  idAdministrativo: number | null;
-}
-
-interface NotificacionCreationAttributes extends InferCreationAttributes<Notificacion> {
-  id: CreationOptional<number>;
-  idEstudiante: number;
-  titulo: string;
-  mensaje: string;
-  tipo: string;
-  entidadRelacionada: string | null;
-  entidadId: number | null;
-  leida: boolean;
-  fechaCreacion: CreationOptional<Date>;
-  idDocente: number | null;
-  idAdministrativo: number | null;
-}
-
-class Notificacion extends Model<NotificacionAttributes, NotificacionCreationAttributes> {
+class Notificacion extends Model<InferAttributes<Notificacion>, InferCreationAttributes<Notificacion>> {
   declare id: CreationOptional<number>;
   declare idEstudiante: number;
   declare titulo: string;
   declare mensaje: string;
-  declare tipo: string;
-  declare entidadRelacionada: string | null;
-  declare entidadId: number | null;
+  declare tipo: "ACADEMICA" | "PAGO" | "ADMINISTRATIVA" | "EXAMEN";
   declare leida: boolean;
-  declare fechaCreacion: CreationOptional<Date>;
   declare idDocente: number | null;
   declare idAdministrativo: number | null;
 }
@@ -70,29 +39,12 @@ Notificacion.init(
       allowNull: false,
     },
     tipo: {
-      type: DataTypes.STRING(50),
+      type: DataTypes.ENUM("ACADEMICA", "PAGO", "ADMINISTRATIVA", "EXAMEN"),
       allowNull: false,
-      validate: { isIn: [["ACADEMICA", "PAGO", "ADMINISTRATIVA", "EXAMEN"]] },
-    },
-    entidadRelacionada: {
-      type: DataTypes.STRING(100),
-      allowNull: true,
-      field: "entidad_relacionada",
-    },
-    entidadId: {
-      type: DataTypes.INTEGER,
-      allowNull: true,
-      field: "entidad_id",
     },
     leida: {
       type: DataTypes.BOOLEAN,
       defaultValue: false,
-    },
-    fechaCreacion: {
-      type: DataTypes.DATEONLY,
-      allowNull: false,
-      defaultValue: DataTypes.NOW,
-      field: "fecha_creacion",
     },
     idDocente: {
       type: DataTypes.INTEGER,
@@ -110,7 +62,7 @@ Notificacion.init(
   {
     sequelize,
     tableName: "notificaciones",
-    timestamps: false,
+    timestamps: true,
   }
 );
 

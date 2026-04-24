@@ -1,29 +1,7 @@
 import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
 import sequelize from "../config/database/conexion.js";
 
-interface TipoDocumentoRequeridoAttributes extends InferAttributes<TipoDocumentoRequerido> {
-  id: number;
-  idCarrera: number;
-  nombreDocumento: string;
-  obligatorio: boolean;
-  esCritico: boolean;
-  descripcion: string | null;
-  diasVigencia: number | null;
-  idAdministrativo: number;
-}
-
-interface TipoDocumentoRequeridoCreationAttributes extends InferCreationAttributes<TipoDocumentoRequerido> {
-  id: CreationOptional<number>;
-  idCarrera: number;
-  nombreDocumento: string;
-  obligatorio: boolean;
-  esCritico: boolean;
-  descripcion: string | null;
-  diasVigencia: number | null;
-  idAdministrativo: number;
-}
-
-class TipoDocumentoRequerido extends Model<TipoDocumentoRequeridoAttributes, TipoDocumentoRequeridoCreationAttributes> {
+class TipoDocumentoRequerido extends Model<InferAttributes<TipoDocumentoRequerido>, InferCreationAttributes<TipoDocumentoRequerido>> {
   declare id: CreationOptional<number>;
   declare idCarrera: number;
   declare nombreDocumento: string;
@@ -81,8 +59,6 @@ TipoDocumentoRequerido.init(
     sequelize,
     tableName: "tipos_documento_requerido",
     timestamps: true,
-    createdAt: "fecha_creacion",
-    updatedAt: "fecha_actualizacion",
   }
 );
 

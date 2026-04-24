@@ -1,29 +1,7 @@
 import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
 import sequelize from "../config/database/conexion.js";
 
-interface PlanEstudioAttributes extends InferAttributes<PlanEstudio> {
-  id: number;
-  version: string;
-  fechaDeAprobacion: string; // DATEONLY se maneja como string 'YYYY-MM-DD'
-  fechaDeCierre: string;
-  duracionEnAnios: number;
-  estado: string;
-  idCarrera: number;
-  idAdministrativo: number;
-}
-
-interface PlanEstudioCreationAttributes extends InferCreationAttributes<PlanEstudio> {
-  id: CreationOptional<number>;
-  version: string;
-  fechaDeAprobacion: string;
-  fechaDeCierre: string;
-  duracionEnAnios: number;
-  estado: string;
-  idCarrera: number;
-  idAdministrativo: number;
-}
-
-class PlanEstudio extends Model<PlanEstudioAttributes, PlanEstudioCreationAttributes> {
+class PlanEstudio extends Model<InferAttributes<PlanEstudio>, InferCreationAttributes<PlanEstudio>> {
   declare id: CreationOptional<number>;
   declare version: string;
   declare fechaDeAprobacion: string;
@@ -86,8 +64,6 @@ PlanEstudio.init(
     sequelize,
     tableName: "planes_estudios",
     timestamps: true,
-    createdAt: "fecha_creacion",
-    updatedAt: "fecha_actualizacion",
   }
 );
 

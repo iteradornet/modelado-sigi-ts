@@ -1,25 +1,7 @@
 import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
 import sequelize from "../config/database/conexion.js";
 
-interface CarreraAttributes extends InferAttributes<Carrera> {
-  id: number;
-  codigo: string;
-  nombre: string;
-  tipo: "permanente" | "a_termino";
-  activo: boolean;
-  idAdministrativo: number;
-}
-
-interface CarreraCreationAttributes extends InferCreationAttributes<Carrera> {
-  id: CreationOptional<number>;
-  codigo: string;
-  nombre: string;
-  tipo: "permanente" | "a_termino";
-  activo: CreationOptional<boolean>;
-  idAdministrativo: number;
-}
-
-class Carrera extends Model<CarreraAttributes, CarreraCreationAttributes> {
+class Carrera extends Model<InferAttributes<Carrera>, InferCreationAttributes<Carrera>> {
   declare id: CreationOptional<number>;
   declare codigo: string;
   declare nombre: string;
@@ -68,8 +50,6 @@ Carrera.init(
     sequelize,
     tableName: "carreras",
     timestamps: true,
-    createdAt: "fecha_creacion",
-    updatedAt: "fecha_actualizacion",
   }
 );
 

@@ -1,25 +1,7 @@
 import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
 import sequelize from "../config/database/conexion.js";
 
-interface LegajoXInstanciaEvaluativaAttributes extends InferAttributes<LegajoXInstanciaEvaluativa> {
-  id: number;
-  idInstanciaEvaluativa: number;
-  idLegajo: number;
-  nota: number;
-  fechaRegistro: string;
-  idAdministrativo: number;
-}
-
-interface LegajoXInstanciaEvaluativaCreationAttributes extends InferCreationAttributes<LegajoXInstanciaEvaluativa> {
-  id: CreationOptional<number>;
-  idInstanciaEvaluativa: number;
-  idLegajo: number;
-  nota: number;
-  fechaRegistro: string;
-  idAdministrativo: number;
-}
-
-class LegajoXInstanciaEvaluativa extends Model<LegajoXInstanciaEvaluativaAttributes, LegajoXInstanciaEvaluativaCreationAttributes> {
+class LegajoXInstanciaEvaluativa extends Model<InferAttributes<LegajoXInstanciaEvaluativa>, InferCreationAttributes<LegajoXInstanciaEvaluativa>> {
   declare id: CreationOptional<number>;
   declare idInstanciaEvaluativa: number;
   declare idLegajo: number;
@@ -75,8 +57,6 @@ LegajoXInstanciaEvaluativa.init(
     sequelize,
     tableName: "legajos_x_instancias_evaluativas",
     timestamps: true,
-    createdAt: "fecha_creacion",
-    updatedAt: "fecha_actualizacion"
   }
 )
 

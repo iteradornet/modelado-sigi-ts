@@ -1,27 +1,7 @@
 import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
 import sequelize from "../config/database/conexion.js";
 
-interface RecuperacionContraseniaAttributes extends InferAttributes<RecuperacionContrasenia> {
-  id: number;
-  idUsuario: number;
-  fechaExpiracion: Date;
-  usado: boolean;
-  fechaUso: Date | null;
-  idAdministrativo: number | null;
-  idDocente: number | null;
-}
-
-interface RecuperacionContraseniaCreationAttributes extends InferCreationAttributes<RecuperacionContrasenia> {
-  id: CreationOptional<number>;
-  idUsuario: number;
-  fechaExpiracion: Date;
-  usado: boolean;
-  fechaUso: Date | null;
-  idAdministrativo: number | null;
-  idDocente: number | null;
-}
-
-class RecuperacionContrasenia extends Model<RecuperacionContraseniaAttributes, RecuperacionContraseniaCreationAttributes> {
+class RecuperacionContrasenia extends Model<InferAttributes<RecuperacionContrasenia>, InferCreationAttributes<RecuperacionContrasenia>> {
   declare id: CreationOptional<number>;
   declare idUsuario: number;
   declare fechaExpiracion: Date;

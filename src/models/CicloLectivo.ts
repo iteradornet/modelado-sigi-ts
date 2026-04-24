@@ -1,24 +1,7 @@
 import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
 import sequelize from "../config/database/conexion.js";
 
-interface CicloLectivoAttributes extends InferAttributes<CicloLectivo> {
-    id: number;
-    anio: number;
-    activo: boolean;
-    fechaInicio: string;
-    fechaFin: string;
-    idAdministrativo: number;
-}
-interface CicloLectivoCreationAttributes extends InferCreationAttributes<CicloLectivo> {
-    id: CreationOptional<number>;
-    anio: number;
-    activo: CreationOptional<boolean>;
-    fechaInicio: string;
-    fechaFin: string;
-    idAdministrativo: number;
-}
-
-class CicloLectivo extends Model<CicloLectivoAttributes, CicloLectivoCreationAttributes> {
+class CicloLectivo extends Model<InferAttributes<CicloLectivo>, InferCreationAttributes<CicloLectivo>> {
     declare id: CreationOptional<number>;
     declare anio: number;
     declare activo: CreationOptional<boolean>;
@@ -64,8 +47,6 @@ CicloLectivo.init(
         sequelize,
         tableName: "ciclos_lectivos",
         timestamps: true,
-        createdAt: "fecha_creacion",
-        updatedAt: "fecha_actualizacion"
     }
 )
 

@@ -2,19 +2,7 @@ import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOpt
 import sequelize from "../config/database/conexion.js";
 
 
-interface RolAttributes extends InferAttributes<Rol> {
-  id: number;
-  nombre: string;
-  descripcion: string;
-}
-
-interface RolCreationAttributes extends InferCreationAttributes<Rol> {
-  id: CreationOptional<number>;
-  nombre: string;
-  descripcion: string;
-}
-
-class Rol extends Model<RolAttributes, RolCreationAttributes> {
+class Rol extends Model<InferAttributes<Rol>, InferCreationAttributes<Rol>> {
   declare id: CreationOptional<number>;
   declare nombre: string;
   declare descripcion: string;
@@ -46,8 +34,6 @@ Rol.init(
     sequelize,
     tableName: "roles",
     timestamps: true,
-    createdAt: "fecha_creacion",
-    updatedAt: "fecha_actualizacion",
   }
 );
 

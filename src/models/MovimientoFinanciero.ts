@@ -2,31 +2,7 @@
 import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
 import sequelize from "../config/database/conexion.js";
 
-interface MovimientoFinancieroAttributes extends InferAttributes<MovimientoFinanciero> {
-  id: number;
-  idEstudiante: number;
-  tipo: string;
-  concepto: string;
-  monto: number;
-  fecha: Date;
-  medioPago: string;
-  descripcion: string | null;
-  idAdministrativo: number;
-}
-
-interface MovimientoFinancieroCreationAttributes extends InferCreationAttributes<MovimientoFinanciero> {
-  id: CreationOptional<number>;
-  idEstudiante: number;
-  tipo: string;
-  concepto: string;
-  monto: number;
-  fecha: Date;
-  medioPago: string;
-  descripcion: string | null;
-  idAdministrativo: number;
-}
-
-class MovimientoFinanciero extends Model<MovimientoFinancieroAttributes, MovimientoFinancieroCreationAttributes> {
+class MovimientoFinanciero extends Model<InferAttributes<MovimientoFinanciero>, InferCreationAttributes<MovimientoFinanciero>> {
   declare id: CreationOptional<number>;
   declare idEstudiante: number;
   declare tipo: string;
@@ -90,8 +66,6 @@ MovimientoFinanciero.init(
     sequelize,
     tableName: "movimientos_financieros",
     timestamps: true,
-    createdAt: "fecha_creacion",
-    updatedAt: "fecha_actualizacion",
   }
 );
 

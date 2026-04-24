@@ -1,30 +1,7 @@
 import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
 import sequelize from "../config/database/conexion.js";
 
-interface PreinscriptoAttributes extends InferAttributes<Preinscripto> {
-  id: number;
-  idInscripcionCarrera: number;
-  idUsuario: number;
-  fechaInscripcion: string;
-  cus: string;
-  isa: string;
-  emmac: string | null;
-  estado: "pendiente" | "aprobado" | "rechazado";
-  idAdministrativo: number;
-}
-interface PreinscriptoCreationAttributes extends InferCreationAttributes<Preinscripto> {
-  id: CreationOptional<number>;
-  idInscripcionCarrera: number;
-  idUsuario: number;
-  fechaInscripcion: string;
-  cus: string;
-  isa: string;
-  emmac: string | null;
-  estado: CreationOptional<"pendiente" | "aprobado" | "rechazado">;
-  idAdministrativo: number;
-}
-
-class Preinscripto extends Model<PreinscriptoAttributes, PreinscriptoCreationAttributes> {
+class Preinscripto extends Model<InferAttributes<Preinscripto>, InferCreationAttributes<Preinscripto>> {
   declare id: CreationOptional<number>;
   declare idInscripcionCarrera: number;
   declare idUsuario: number;
@@ -101,8 +78,6 @@ Preinscripto.init(
     ],
     tableName: "preinscriptos",
     timestamps: true,
-    createdAt: "fecha_creacion",
-    updatedAt: "fecha_actualizacion"
   }
 )
 

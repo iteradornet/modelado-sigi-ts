@@ -1,33 +1,7 @@
 import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
 import sequelize from "../config/database/conexion.js";
 
-interface DossierInstitucionalAttributes extends InferAttributes<DossierInstitucional> {
-  id: number;
-  idCarrera: number;
-  titulo: string;
-  seccion: string;
-  contenido: string;
-  urlArchivo: string | null;
-  tipo: string;
-  estado: boolean;
-  fechaActualizacion: CreationOptional<Date>;
-  idAdministrativo: number;
-}
-
-interface DossierInstitucionalCreationAttributes extends InferCreationAttributes<DossierInstitucional> {
-  id: CreationOptional<number>;
-  idCarrera: number;
-  titulo: string;
-  seccion: string;
-  contenido: string;
-  urlArchivo: string | null;
-  tipo: string;
-  estado: boolean;
-  fechaActualizacion: CreationOptional<Date>;
-  idAdministrativo: number;
-}
-
-class DossierInstitucional extends Model<DossierInstitucionalAttributes, DossierInstitucionalCreationAttributes> {
+class DossierInstitucional extends Model<InferAttributes<DossierInstitucional>, InferCreationAttributes<DossierInstitucional>> {
   declare id: CreationOptional<number>;
   declare idCarrera: number;
   declare titulo: string;

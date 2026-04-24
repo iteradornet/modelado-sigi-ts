@@ -1,29 +1,7 @@
 import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
 import sequelize from "../config/database/conexion.js";
 
-interface SesionUsuarioAttributes extends InferAttributes<SesionUsuario> {
-  id: number;
-  idUsuario: number;
-  fechaInicioSesion: Date;
-  fechaCierreSesion: Date | null;
-  intentoFallido: number;
-  bloqueado: boolean;
-  idAdministrativo: number | null;
-  idDocente: number | null;
-}
-
-interface SesionUsuarioCreationAttributes extends InferCreationAttributes<SesionUsuario> {
-  id: CreationOptional<number>;
-  idUsuario: number;
-  fechaInicioSesion: CreationOptional<Date>;
-  fechaCierreSesion: Date | null;
-  intentoFallido: number;
-  bloqueado: boolean;
-  idAdministrativo: number | null;
-  idDocente: number | null;
-}
-
-class SesionUsuario extends Model<SesionUsuarioAttributes, SesionUsuarioCreationAttributes> {
+class SesionUsuario extends Model<InferAttributes<SesionUsuario>, InferCreationAttributes<SesionUsuario>> {
   declare id: CreationOptional<number>;
   declare idUsuario: number;
   declare fechaInicioSesion: CreationOptional<Date>;

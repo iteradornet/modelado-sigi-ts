@@ -1,25 +1,7 @@
 import { Model, InferAttributes, InferCreationAttributes, CreationOptional, DataTypes } from "sequelize";
 import sequelize from "../config/database/conexion.js";
 
-interface InstanciaEvaluativaAttributes extends InferAttributes<InstanciaEvaluativa> {
-  id: number;
-  idDivisionXUnidadCurricular: number;
-  descripcion: string;
-  fecha: Date;
-  tipo: "trabajo practico" | "parcial" | "examen final" | "recuperatorio" | "coloquio" | "proyecto integrador";
-  idAdministrativo: number;
-}
-
-interface InstanciaEvaluativaCreateAttributes extends InferCreationAttributes<InstanciaEvaluativa> {
-  id: CreationOptional<number>;
-  idDivisionXUnidadCurricular: number;
-  descripcion: string;
-  fecha: Date;
-  tipo: "trabajo practico" | "parcial" | "examen final" | "recuperatorio" | "coloquio" | "proyecto integrador";
-  idAdministrativo: number;
-}
-
-class InstanciaEvaluativa extends Model<InstanciaEvaluativaAttributes, InstanciaEvaluativaCreateAttributes> {
+class InstanciaEvaluativa extends Model<InferAttributes<InstanciaEvaluativa>, InferCreationAttributes<InstanciaEvaluativa>> {
   declare id: CreationOptional<number>;
   declare idDivisionXUnidadCurricular: number;
   declare descripcion: string;
@@ -80,8 +62,6 @@ InstanciaEvaluativa.init(
     sequelize,
     tableName: "instancias_evaluativas",
     timestamps: true,
-    createdAt: "fecha_creacion",
-    updatedAt: "fechas_actualizacion"
   }
 )
 

@@ -1,31 +1,7 @@
 import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
 import sequelize from "../config/database/conexion.js";
 
-interface DocumentoLegajoAttributes extends InferAttributes<DocumentoLegajo> {
-  id: number;
-  idLegajo: number;
-  idTipoDocumentoRequerido: number;
-  idUsuarioCarga: number;
-  urlArchivo: string;
-  fechaCarga: Date;
-  fechaVencimiento: Date | null;
-  estado: string;
-  idAdministrativo: number;
-}
-
-interface DocumentoLegajoCreationAttributes extends InferCreationAttributes<DocumentoLegajo> {
-  id: CreationOptional<number>;
-  idLegajo: number;
-  idTipoDocumentoRequerido: number;
-  idUsuarioCarga: number;
-  urlArchivo: string;
-  fechaCarga: CreationOptional<Date>;
-  fechaVencimiento: Date | null;
-  estado: string;
-  idAdministrativo: number;
-}
-
-class DocumentoLegajo extends Model<DocumentoLegajoAttributes, DocumentoLegajoCreationAttributes> {
+class DocumentoLegajo extends Model<InferAttributes<DocumentoLegajo>, InferCreationAttributes<DocumentoLegajo>> {
   declare id: CreationOptional<number>;
   declare idLegajo: number;
   declare idTipoDocumentoRequerido: number;

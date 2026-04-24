@@ -1,29 +1,7 @@
 import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
 import sequelize from "../config/database/conexion.js";
 
-interface ComprobanteAlumnoAttributes extends InferAttributes<ComprobanteAlumno> {
-  id: number;
-  idMovimientoFinanciero: number;
-  urlComprobante: string;
-  concepto: string;
-  fechaCarga: Date;
-  estado: string;
-  fechaConfirmacion: Date | null;
-  idAdministrativo: number | null;
-}
-
-interface ComprobanteAlumnoCreationAttributes extends InferCreationAttributes<ComprobanteAlumno> {
-  id: CreationOptional<number>;
-  idMovimientoFinanciero: number;
-  urlComprobante: string;
-  concepto: string;
-  fechaCarga: CreationOptional<Date>;
-  estado: string;
-  fechaConfirmacion: Date | null;
-  idAdministrativo: number | null;
-}
-
-class ComprobanteAlumno extends Model<ComprobanteAlumnoAttributes, ComprobanteAlumnoCreationAttributes> {
+class ComprobanteAlumno extends Model<InferAttributes<ComprobanteAlumno>, InferCreationAttributes<ComprobanteAlumno>> {
   declare id: CreationOptional<number>;
   declare idMovimientoFinanciero: number;
   declare urlComprobante: string;

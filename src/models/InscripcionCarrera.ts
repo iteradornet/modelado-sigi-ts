@@ -1,25 +1,7 @@
 import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
 import sequelize from "../config/database/conexion.js";
 
-interface InscripcionCarreraAttributes extends InferAttributes<InscripcionCarrera> {
-  id: number;
-  cupo: number | null;
-  fechaDesde: string | null;
-  fechaHasta: string | null;
-  idPlanEstudio: number;
-  idAdministrativo: number;
-}
-
-interface InscripcionCarreraCreationAttributes extends InferCreationAttributes<InscripcionCarrera> {
-  id: CreationOptional<number>;
-  cupo: number | null;
-  fechaDesde: string | null;
-  fechaHasta: string | null;
-  idPlanEstudio: number;
-  idAdministrativo: number;
-}
-
-class InscripcionCarrera extends Model<InscripcionCarreraAttributes, InscripcionCarreraCreationAttributes> {
+class InscripcionCarrera extends Model<InferAttributes<InscripcionCarrera>, InferCreationAttributes<InscripcionCarrera>> {
   declare id: CreationOptional<number>;
   declare cupo: number | null;
   declare fechaDesde: string | null;
@@ -70,8 +52,6 @@ InscripcionCarrera.init(
     sequelize,
     tableName: "inscripciones_carreras",
     timestamps: true,
-    createdAt: "fecha_creacion",
-    updatedAt: "fecha_actualizacion",
   }
 );
 

@@ -1,21 +1,7 @@
 import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
 import sequelize from "../config/database/conexion.js";
 
-interface CorrelatividadAttributes extends InferAttributes<Correlatividad> {
-  id: number;
-  idUnidadCurricular: number;
-  idUnidadUnidadCurricularCorrelativa: number;
-  idAdministrativo: number;
-}
-
-interface CorrelatividadCreationAttributes extends InferCreationAttributes<Correlatividad> {
-  id: CreationOptional<number>;
-  idUnidadCurricular: number;
-  idUnidadUnidadCurricularCorrelativa: number;
-  idAdministrativo: number;
-}
-
-class Correlatividad extends Model<CorrelatividadAttributes, CorrelatividadCreationAttributes> {
+class Correlatividad extends Model<InferAttributes<Correlatividad>, InferCreationAttributes<Correlatividad>> {
   declare id: CreationOptional<number>;
   declare idUnidadCurricular: number;
   declare idUnidadUnidadCurricularCorrelativa: number;
@@ -61,8 +47,6 @@ Correlatividad.init(
     sequelize,
     tableName: "correlatividades",
     timestamps: true,
-    createdAt: "fecha_creacion",
-    updatedAt: "fecha_actualizacion"
   }
 )
 

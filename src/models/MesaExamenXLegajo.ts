@@ -1,29 +1,7 @@
 import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
 import sequelize from "../config/database/conexion.js";
 
-interface MesaExamenXLegajoAttributes extends InferAttributes<MesaExamenXLegajo> {
-  id: number;
-  idMesaExamen: number;
-  idLegajo: number;
-  condicion: "regular" | "libre";
-  fechaInscripcion: Date;
-  nota: number | null;
-  resultado: "aprobado" | "desaprobado" | "ausente";
-  idAdministrativo: number;
-}
-
-interface MesaExamenXLegajoCreationAttributes extends InferCreationAttributes<MesaExamenXLegajo> {
-  id: CreationOptional<number>;
-  idMesaExamen: number;
-  idLegajo: number;
-  condicion: "regular" | "libre";
-  fechaInscripcion: Date;
-  nota: number | null;
-  resultado: "aprobado" | "desaprobado" | "ausente";
-  idAdministrativo: number;
-}
-
-class MesaExamenXLegajo extends Model<MesaExamenXLegajoAttributes, MesaExamenXLegajoCreationAttributes> {
+class MesaExamenXLegajo extends Model<InferAttributes<MesaExamenXLegajo>, InferCreationAttributes<MesaExamenXLegajo>> {
   declare id: CreationOptional<number>;
   declare idMesaExamen: number;
   declare idLegajo: number;
@@ -99,8 +77,6 @@ MesaExamenXLegajo.init(
     sequelize,
     tableName: "mesas_examen_x_legajo",
     timestamps: true,
-    createdAt: "fecha_creacion",
-    updatedAt: "fecha_actualizacion"
   }
 )
 

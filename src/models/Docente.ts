@@ -2,37 +2,7 @@ import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOpt
 import sequelize from "../config/database/conexion.js";
 import bcrypt from "bcrypt";
 
-interface DocenteAttributes extends InferAttributes<Docente> {
-  id: number;
-  nombre: string;
-  apellido: string;
-  email: string;
-  contrasenia: string;
-  dni: string;
-  titulo: string;
-  especialidad: string | null;
-  domicilio: string;
-  telefono: string;
-  idAdministrativo: number;
-  activo: CreationOptional<boolean>;
-}
-
-interface DocenteCreationAttributes extends InferCreationAttributes<Docente> {
-  id: CreationOptional<number>;
-  nombre: string;
-  apellido: string;
-  email: string;
-  contrasenia: string;
-  dni: string;
-  titulo: string;
-  especialidad: string | null;
-  domicilio: string;
-  telefono: string;
-  idAdministrativo: number;
-  activo: CreationOptional<boolean>;
-}
-
-class Docente extends Model<DocenteAttributes, DocenteCreationAttributes> {
+class Docente extends Model<InferAttributes<Docente>, InferCreationAttributes<Docente>> {
   declare id: CreationOptional<number>;
   declare nombre: string;
   declare apellido: string;

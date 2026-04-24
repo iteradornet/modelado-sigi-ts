@@ -1,25 +1,7 @@
 import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
 import sequelize from "../config/database/conexion.js";
 
-interface EstudianteXUnidadCurricularAttributes extends InferAttributes<EstudianteXUnidadCurricular> {
-  id: number;
-  idDivisionXUnidadCurricular: number;
-  idLegajo: number;
-  fechaDeInscripcion: string;
-  condicion: "promocionado" | "regular" | "libre";
-  idAdministrativo: number;
-}
-
-interface EstudianteXUnidadCurricularCreationAttributes extends InferCreationAttributes<EstudianteXUnidadCurricular> {
-  id: CreationOptional<number>;
-  idDivisionXUnidadCurricular: number;
-  idLegajo: number;
-  fechaDeInscripcion: string;
-  condicion: "promocionado" | "regular" | "libre"
-  idAdministrativo: number;
-}
-
-class EstudianteXUnidadCurricular extends Model<EstudianteXUnidadCurricularAttributes, EstudianteXUnidadCurricularCreationAttributes> {
+class EstudianteXUnidadCurricular extends Model<InferAttributes<EstudianteXUnidadCurricular>, InferCreationAttributes<EstudianteXUnidadCurricular>> {
   declare id: CreationOptional<number>;
   declare idDivisionXUnidadCurricular: number;
   declare idLegajo: number;
@@ -76,8 +58,6 @@ EstudianteXUnidadCurricular.init(
     sequelize,
     tableName: "estudiante_x_unidad_curricular",
     timestamps: true,
-    createdAt: "fecha_creacion",
-    updatedAt: "fecha_actualizacion",
   }
 );
 

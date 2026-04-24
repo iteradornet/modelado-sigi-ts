@@ -1,5 +1,6 @@
 import sequelize from "../config/database/conexion.js";
 import Administrativo from "./Administrativo.js";
+import Asistencia from "./Asistencia.js";
 import Carrera from "./Carrera.js";
 import Docente from "./Docente.js";
 import InscripcionCarrera from "./InscripcionCarrera.js";
@@ -14,6 +15,7 @@ import Usuario from "./Usuario.js";
 export {
   sequelize,
   Administrativo,
+  Asistencia,
   Carrera,
   Docente,
   InscripcionCarrera,

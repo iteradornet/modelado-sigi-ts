@@ -1,25 +1,7 @@
 import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
 import sequelize from "../config/database/conexion.js";
 
-interface TurnoExamenAttributes extends InferAttributes<TurnoExamen> {
-  id: number;
-  descripcion: string;
-  fechaDesde: Date;
-  fechaHasta: Date;
-  idCicloLectivo: number;
-  idAdministrativo: number;
-}
-
-interface TurnoExamenCreationAttributes extends InferCreationAttributes<TurnoExamen> {
-  id: CreationOptional<number>;
-  descripcion: string;
-  fechaDesde: Date;
-  fechaHasta: Date;
-  idCicloLectivo: number;
-  idAdministrativo: number;
-}
-
-class TurnoExamen extends Model<TurnoExamenAttributes, TurnoExamenCreationAttributes> {
+class TurnoExamen extends Model<InferAttributes<TurnoExamen>, InferCreationAttributes<TurnoExamen>> {
   declare id: CreationOptional<number>;
   declare descripcion: string;
   declare fechaDesde: Date;
@@ -67,8 +49,6 @@ TurnoExamen.init(
     sequelize,
     tableName: "turnos_examen",
     timestamps: true,
-    createdAt: "fecha_creacion",
-    updatedAt: "fecha_actualizacion",
   }
 );
 

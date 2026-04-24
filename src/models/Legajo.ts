@@ -1,24 +1,7 @@
 import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
 import sequelize from "../config/database/conexion.js";
 
-interface LegajoAttributes extends InferAttributes<Legajo> {
-  id: number;
-  idEstudiante: number;
-  numeroLegajo: number;
-  idPlanEstudio: number;
-  activo: CreationOptional<boolean>;
-  idAdministrativo: number;
-}
-interface LegajoCreationAttributes extends InferCreationAttributes<Legajo> {
-  id: CreationOptional<number>;
-  idEstudiante: number;
-  numeroLegajo: number;
-  idPlanEstudio: number;
-  activo: CreationOptional<boolean>;
-  idAdministrativo: number;
-}
-
-class Legajo extends Model<LegajoAttributes, LegajoCreationAttributes> {
+class Legajo extends Model<InferAttributes<Legajo>, InferCreationAttributes<Legajo>> {
   declare id: CreationOptional<number>;
   declare idEstudiante: number;
   declare numeroLegajo: number;
@@ -75,8 +58,6 @@ Legajo.init(
     sequelize,
     tableName: "legajos",
     timestamps: true,
-    createdAt: "fecha_creacion",
-    updatedAt: "fecha_actualizacion"
   }
 )
 

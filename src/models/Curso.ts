@@ -1,22 +1,7 @@
 import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
 import sequelize from "../config/database/conexion.js";
 
-interface CursoAttributes extends InferAttributes<Curso> {
-    id: number;
-    cupoEstudiantes: number | null;
-    anioAcademico: number;
-    idCicloLectivo: number;
-    idAdministrativo: number;
-}
-interface CursoCreationAttributes extends InferCreationAttributes<Curso> {
-    id: CreationOptional<number>;
-    cupoEstudiantes: number | null;
-    anioAcademico: number;
-    idCicloLectivo: number;
-    idAdministrativo: number;
-}
-
-class Curso extends Model<CursoAttributes, CursoCreationAttributes> {
+class Curso extends Model<InferAttributes<Curso>, InferCreationAttributes<Curso>> {
     declare id: CreationOptional<number>;
     declare cupoEstudiantes: number | null;
     declare anioAcademico: number;
@@ -64,8 +49,6 @@ Curso.init(
         sequelize,
         tableName: "cursos",
         timestamps: true,
-        createdAt: "fecha_creacion",
-        updatedAt: "fecha_actualizacion"
     }
 )
 

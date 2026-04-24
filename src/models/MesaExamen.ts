@@ -1,43 +1,7 @@
 import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
 import sequelize from "../config/database/conexion.js";
 
-interface MesaExamenAttributes extends InferAttributes<MesaExamen> {
-  id: number;
-  turnoExamenId: number;
-  unidadCurricularId: number;
-  fecha: Date;
-  hora: string;
-  idDocentePresidente: number;
-  idDocenteVocal1: number;
-  idDocenteVocal2: number;
-  totalInscripto: number;
-  totalAprobados: number;
-  totalDesaprobados: number;
-  totalAusentes: number;
-  tipo: string;
-  activo: CreationOptional<boolean>;
-  idAdministrativo: number;
-}
-
-interface MesaExamenCreationAttributes extends InferCreationAttributes<MesaExamen> {
-  id: CreationOptional<number>;
-  turnoExamenId: number;
-  unidadCurricularId: number;
-  fecha: Date;
-  hora: string;
-  idDocentePresidente: number;
-  idDocenteVocal1: number;
-  idDocenteVocal2: number;
-  totalInscripto: number;
-  totalAprobados: number;
-  totalDesaprobados: number;
-  totalAusentes: number;
-  tipo: string;
-  activo: CreationOptional<boolean>;
-  idAdministrativo: number;
-}
-
-class MesaExamen extends Model<MesaExamenAttributes, MesaExamenCreationAttributes> {
+class MesaExamen extends Model<InferAttributes<MesaExamen>, InferCreationAttributes<MesaExamen>> {
   declare id: CreationOptional<number>;
   declare turnoExamenId: number;
   declare unidadCurricularId: number;
@@ -139,8 +103,6 @@ MesaExamen.init(
     sequelize,
     tableName: "mesas_examen",
     timestamps: true,
-    createdAt: "fecha_creacion",
-    updatedAt: "fecha_actualizacion",
   }
 );
 

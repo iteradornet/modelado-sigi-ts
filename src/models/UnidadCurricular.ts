@@ -1,29 +1,7 @@
 import { DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
 import sequelize from "../config/database/conexion.js";
 
-interface UnidadCurricularAttributes extends InferAttributes<UnidadCurricular> {
-  id: number;
-  idPlanEstudio: number;
-  nombre: string;
-  //tipo: "asignatura" | "taller" | "seminario" | "modulo" | "proyecto" | "practica";
-  duracion: "anual" | "cuatrimestral";
-  cargaHoraria: number;
-  cuatrimestre: "primero" | "segundo" | null;
-  idAdministrativo: number;
-}
-
-interface UnidadCurricularCreationAttributes extends InferCreationAttributes<UnidadCurricular> {
-  id: CreationOptional<number>;
-  idPlanEstudio: number;
-  nombre: string;
-  //tipo: "asignatura" | "taller" | "seminario" | "modulo" | "proyecto" | "practica";
-  duracion: "anual" | "cuatrimestral";
-  cargaHoraria: number;
-  cuatrimestre: "primero" | "segundo" | null;
-  idAdministrativo: number;
-}
-
-class UnidadCurricular extends Model<UnidadCurricularAttributes, UnidadCurricularCreationAttributes> {
+class UnidadCurricular extends Model<InferAttributes<UnidadCurricular>, InferCreationAttributes<UnidadCurricular>> {
   declare id: CreationOptional<number>;
   declare idPlanEstudio: number;
   declare nombre: string;
@@ -87,8 +65,6 @@ UnidadCurricular.init(
     sequelize,
     tableName: "unidad_curricular",
     timestamps: true,
-    createdAt: "fecha_creacion",
-    updatedAt: "fecha_actualizacion",
   }
 )
 
